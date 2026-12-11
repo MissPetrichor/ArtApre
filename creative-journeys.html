@@ -15,6 +15,7 @@
   <a href="index.html" class="soon">Profiles</a>
   <a href="creative-journeys.html" class="on">Creative journeys</a>
   <a href="academic-report.html">Academic reports</a>
+  <a href="artifact-research.html">Artifact research</a>
   <a href="#" class="soon">Campus life</a>
 </div></nav>
 
@@ -38,7 +39,7 @@
         <img class="niche" src="assets/ivan.jpg" alt="Portrait of Ivan Reb Villamucho">
         <div>
           <h2 id="villamucho-name">Ivan Reb Villamucho</h2>
-          <p class="room-count">11 works</p>
+          <p class="room-count">11 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -92,7 +93,7 @@
         <img class="niche" src="assets/robert.jpg" alt="Portrait of Robert Aaron Mantac">
         <div>
           <h2 id="mantac-name">Robert Aaron Mantac</h2>
-          <p class="room-count">8 works</p>
+          <p class="room-count">8 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -136,7 +137,7 @@
         <img class="niche" src="assets/james.jpg" alt="Portrait of James Clifford Deocampo">
         <div>
           <h2 id="deocampo-name">James Clifford Deocampo</h2>
-          <p class="room-count">3 works</p>
+          <p class="room-count">3 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -168,7 +169,7 @@
         <img class="niche" src="assets/rench.jpg" alt="Portrait of Rench Agulto">
         <div>
           <h2 id="agulto-name">Rench Agulto</h2>
-          <p class="room-count">4 works</p>
+          <p class="room-count">4 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -200,7 +201,7 @@
         <img class="niche" src="assets/jinel.png" alt="Portrait of Jinel Yerro Hesso">
         <div>
           <h2 id="hesso-name">Jinel Yerro Hesso</h2>
-          <p class="room-count">10 works</p>
+          <p class="room-count">10 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -254,7 +255,7 @@
         <img class="niche" src="assets/kyle.png" alt="Portrait of Kyle Christopher Anico">
         <div>
           <h2 id="anico-name">Kyle Christopher Anico</h2>
-          <p class="room-count">5 works</p>
+          <p class="room-count">5 photos</p>
         </div>
       </header>
       <div class="room-body">
@@ -371,7 +372,7 @@ document.querySelectorAll('.wall').forEach(function (wall, i) {
   btn.className = 'see-more';
   btn.setAttribute('aria-controls', wall.id);
   btn.setAttribute('aria-expanded', 'false');
-  btn.textContent = 'See all ' + count + ' works';
+  btn.textContent = 'See all ' + count + ' photos';
   wall.after(btn);
   function measure() {
     if (wall.classList.contains('open')) return;
@@ -384,7 +385,7 @@ document.querySelectorAll('.wall').forEach(function (wall, i) {
     wall.classList.toggle('open', open);
     wall.classList.toggle('clamped', !open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Show fewer' : 'See all ' + count + ' works';
+    btn.textContent = open ? 'Show fewer' : 'See all ' + count + ' photos';
   }
   btn.addEventListener('click', function () { setOpen(!wall.classList.contains('open')); });
   wall.addEventListener('focusin', function () { if (wall.classList.contains('clamped')) setOpen(true); });

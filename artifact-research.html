@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Six Curators — Artifact Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <b>The Six Curators</b>
+  <a href="index.html">Profiles</a>
+  <a href="creative-journeys.html">Creative journeys</a>
+  <a href="academic-report.html">Academic reports</a>
+  <a href="artifact-research.html" class="on">Artifact research</a>
+  <span class="soon">Campus life</span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Artifact Research</h1>
+  <p class="lede">Our research on cultural heritage artifacts, documented and written up for Art Appreciation.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="reports" aria-label="Artifact research documents">
+
+    <article class="report" id="jaro-heritage">
+      <div class="report-cover">
+        <a class="frame" href="assets/research/community-heritage-documentation-jaro.pdf" target="_blank" rel="noopener" aria-label="Open the Community Heritage Documentation (PDF)">
+          <div class="cover"><img src="assets/research/jaro-cathedral-cover.jpg" alt="Jaro Metropolitan Cathedral, one of the two heritage assets documented" loading="lazy"></div>
+        </a>
+        <ul class="report-meta">
+          <li>Art Appreciation</li>
+          <li>BSIS 2-A</li>
+          <li>17 pages</li>
+        </ul>
+        <div class="report-actions">
+          <a class="btn primary" href="assets/research/community-heritage-documentation-jaro.pdf" target="_blank" rel="noopener">Open document</a>
+          <a class="btn" href="assets/research/community-heritage-documentation-jaro.docx" download>Download .docx</a>
+        </div>
+      </div>
+
+      <div class="report-body">
+        <p class="group-tag">Agulto, Anico, Deocampo, Heso, Mantac, Villamucho</p>
+        <h2>Community Heritage Documentation: Jaro, Iloilo City</h2>
+
+        <div class="notes">
+        <h3>Overview</h3>
+        <p>This documentation studies two cultural heritage assets in Jaro, Iloilo City: the Jaro Metropolitan Cathedral and the antique santos collection at Casa Mariquit. It looks into their origins and significance, the institutions and community members who help preserve them, and a practical plan for keeping them protected and appreciated. Submitted to Mrs. Jeanette Simpas on December 12, 2026.</p>
+
+        <h3>What it covers</h3>
+        <ul>
+          <li><strong>Historical analysis.</strong> Each asset is traced through its background and examined with a 5Ws and 1H table. The cathedral, built in 1874 under Bishop Mariano Cuartero, was repaired in 1956 after the 1948 earthquake. Casa Mariquit dates to 1803.</li>
+          <li><strong>Institutional and community support.</strong> Republic Act No. 10555, NHCP historical markers, city government initiatives, the Archdiocese of Jaro, and the families and caretakers who look after the collection.</li>
+          <li><strong>Curation and preservation plan.</strong> Proposed activities for each asset, a six-week timeline, and the formal records recommended for long-term preservation.</li>
+          <li><strong>Research limits.</strong> The paper is clear that details of individual santos, such as makers, dates, and materials, still need to be confirmed with the house’s caretaker.</li>
+        </ul>
+
+        <h3>Conclusion</h3>
+        <div class="conclusion">
+          <p>Both heritage assets reflect how religion and art shaped the lives of earlier Ilonggo generations. Through documentation, community participation, historical research, and responsible conservation, their value can continue to be appreciated by future generations.</p>
+        </div></div>
+      </div>
+
+      <details class="preview" data-src="assets/research/community-heritage-documentation-jaro.pdf">
+        <summary>Preview the document</summary>
+      </details>
+    </article>
+
+  </section>
+</main>
+
+<footer><div class="wrap">The Six Curators · Page 4 of the group archive</div></footer>
+
+<script>
+// Load each PDF preview only when its panel is opened, so the page stays light.
+document.querySelectorAll('details.preview').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open && !d.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.src = d.getAttribute('data-src');
+      f.title = 'Slide preview';
+      f.loading = 'lazy';
+      d.appendChild(f);
+    }
+  });
+});
+// "See more" toggle for long notes: only shows when the text actually overflows.
+document.querySelectorAll('.report-body .notes').forEach(function (notes, i) {
+  var id = 'notes-' + (i + 1);
+  notes.id = id;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'see-more';
+  btn.setAttribute('aria-controls', id);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = 'See more';
+  notes.after(btn);
+
+  function measure() {
+    if (notes.classList.contains('open')) return;
+    notes.classList.add('clamped');
+    var overflows = notes.scrollHeight > notes.clientHeight + 4;
+    btn.hidden = !overflows;
+    if (!overflows) notes.classList.remove('clamped');
+  }
+  btn.addEventListener('click', function () {
+    var open = notes.classList.toggle('open');
+    notes.classList.toggle('clamped', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'See less' : 'See more';
+    if (!open) notes.parentNode.scrollIntoView({ block: 'nearest' });
+  });
+  measure();
+  window.addEventListener('resize', measure);
+});
+</script>
+
+</body>
+</html>

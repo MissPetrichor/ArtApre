@@ -302,208 +302,210 @@ footer {
 }
 
 /* ── Creative Journeys ───────────────────────────────────────── */
-.journeys {
-  margin: 3rem 0 6rem;
-}
-
-.journey-grid {
-  display: grid;
-  gap: 2rem;
-  margin-bottom: 1rem;
-}
-
-.journey-card {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transition: transform 0.4s ease, filter 0.4s ease;
-  cursor: default;
-}
-
-.journey-card:hover {
-  transform: translateY(-4px);
-}
-
-.journey-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
-  border-radius: 0;
-}
-
-.journey-card:hover::before {
-  opacity: 1;
-}
-
-.journey-summary {
-  font: "Newsreader", Georgia, serif;
-  color: var(--ink);
-  cursor: pointer;
-  padding: 0.5rem 0;
-  border: none;
+.niche {
   display: block;
-  list-style: none;
-  transition: color 0.3s ease, transform 0.3s ease;
-  position: relative;
-  margin-bottom: 0.5rem;
-  z-index: 1;
-}
-
-.journey-summary:hover {
-  color: var(--brass);
-  transform: translateX(4px);
-}
-
-.journey-summary::-webkit-details-marker {
-  display: none;
-}
-
-.journey-summary::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--brass);
-  transition: width 0.3s ease;
-}
-
-.journey-summary:hover::after {
-  width: 100%;
-}
-
-.journey-card details[open] .journey-summary::after {
-  width: 100%;
-  bottom: 2px;
-}
-
-.journey-content {
-  padding: 1.5rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-}
-
-.journey-images {
-  display: contents;
-}
-
-.journey-images .img-wrap {
-  position: relative;
-  width: 100%;
-  height: 0;
-  padding-bottom: 100%;
-  overflow: hidden;
-  background: #f8f8f6;
-  border: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.journey-images .img-wrap.broken {
-  background: var(--frame);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font: 500 0.75rem "Bricolage Grotesque", system-ui, sans-serif;
-}
-
-.journey-images .img-wrap.broken::before {
-  content: "Image not loading";
-  opacity: 0.6;
-}
-
-.journey-images .img-wrap img {
-  display: block;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  border: none;
-  outline: none;
-  opacity: 1;
-  transition: transform 0.3s ease;
-  position: absolute;
-  top: 0;
-  left: 0;
+  background: var(--frame);
+  box-shadow: 0 0 0 4px var(--paper), 0 10px 20px -10px rgba(0, 0, 0, 0.7);
 }
 
-.journey-images .img-wrap img:hover {
-  transform: scale(1.03);
+.room-index {
+  --c: clamp(32px, 9vw, 68px);
+  --gap: clamp(14px, 6.5vw, 110px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--gap);
+  margin: 1rem 0 4.5rem;
+  padding: 0;
 }
 
-.journey-images .img-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(11, 18, 32, 0.6);
-  color: #eef1f6;
-  font: 500 0.7rem/1.3 "Bricolage Grotesque", system-ui, sans-serif;
-  padding: 0.4rem 0.6rem;
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-.journey-images .img-wrap:hover .img-caption {
-  opacity: 1;
-}
-
-.journey-reflection {
-  grid-column: 1 / -1;
-  margin-top: 1rem;
-  padding: 1.25rem;
-  background: var(--paper);
-  border: none;
-  border-left: 3px solid var(--brass);
-  font: italic 1rem/1.7 "Newsreader", Georgia, serif;
-  color: var(--muted);
+.room-index a {
   position: relative;
-}
-
-.journey-reflection::before {
-  content: "“";
-  font: 800 3rem "Bricolage Grotesque", system-ui, sans-serif;
-  color: var(--brass);
-  position: absolute;
-  top: -0.6rem;
-  left: 0.75rem;
-  line-height: 1;
-  opacity: 0.3;
-}
-
-.journey-reflection p {
-  margin: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.journey-placeholder {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 3rem 1rem;
-  color: var(--muted);
-  font: italic 1rem/1.6 "Newsreader", Georgia, serif;
-  text-align: center;
-  border: 1px dashed var(--line);
-  background: transparent;
+  gap: 0.55rem;
+  flex: none;
+  width: var(--c);
+  color: #eef1f6;
+  text-decoration: none;
+  font: 700 clamp(0.72rem, 2.6vw, 1rem) "Bricolage Grotesque", system-ui, sans-serif;
 }
 
-.journey-placeholder::before {
-  content: "—";
-  font: 800 2rem "Bricolage Grotesque", system-ui, sans-serif;
-  color: var(--brass);
-  margin-bottom: 0.75rem;
+.room-index a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--c) / 2 - 1px);
+  left: calc(100% + var(--gap) * 0.22);
+  width: calc(var(--gap) * 0.56);
+  height: 2px;
+  background: #d0a860;
+  opacity: 0.7;
+}
+
+.room-index span {
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.1rem;
+}
+
+.room-index a:hover span,
+.room-index a:focus-visible span {
+  border-bottom-color: #d0a860;
+}
+
+.room-index .niche {
+  width: var(--c);
+  height: var(--c);
+  margin: 0;
+  border-radius: 50%;
+  object-position: 50% 25%;
+  box-shadow: 0 0 0 3px var(--paper), 0 10px 20px -10px rgba(0, 0, 0, 0.7);
+}
+
+.room {
+  padding: 3rem 0 4.5rem;
+  border-top: 1px solid rgba(208, 168, 96, 0.45);
+  scroll-margin-top: 1rem;
+}
+
+.room-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.4rem;
+  margin-bottom: 2.2rem;
+}
+
+.room-head .niche {
+  width: 96px;
+  height: 120px;
+  margin: 4px 8px 4px 4px;
+  flex: none;
+}
+
+.room-head h2 {
+  margin: 0;
+  font: 800 clamp(2rem, 5.6vw, 4rem) / 0.98 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #eef1f6;
+}
+
+.room-count {
+  margin: 0.5rem 0 0;
+  font: 500 0.95rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: #9aa5b8;
+}
+
+.room-body {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.statement {
+  background: var(--paper);
+  border-top: 3px solid var(--brass);
+  padding: 1.5rem 1.6rem 1.7rem;
+}
+
+.statement-text p {
+  margin: 0 0 1rem;
+  font: 400 1.08rem / 1.75 "Newsreader", Georgia, serif;
+  color: var(--ink);
+}
+
+.statement-text p:first-child::first-line {
+  font-weight: 500;
+}
+
+.statement-text.clamped {
+  max-height: 17rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.wall {
+  --row: 240px;
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.wall::after {
+  content: "";
+  flex-grow: 1000;
+}
+
+.work {
+  flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--frame);
+  cursor: zoom-in;
+  box-shadow: 0 0 0 5px var(--paper), 0 14px 28px -12px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--r);
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.work:hover img {
+  transform: scale(1.04);
+}
+
+.work:focus-visible {
+  outline: 3px solid #d0a860;
+  outline-offset: 7px;
+}
+
+.work.broken {
+  aspect-ratio: var(--r);
+}
+
+.work.broken img {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .room-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .wall {
+    --row: 190px;
+  }
+}
+
+@media (max-width: 520px) {
+  .room-head .niche {
+    width: 68px;
+    height: 86px;
+  }
+  .wall {
+    --row: 150px;
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work img {
+    transition: none;
+  }
+  .work:hover img {
+    transform: none;
+  }
 }
 
 /* ── Lightbox ────────────────────────────────────────────────── */
@@ -571,18 +573,260 @@ footer {
   color: var(--brass);
 }
 
-/* ── Responsive ──────────────────────────────────────────────── */
+/* ── Academic Reports ────────────────────────────────────────── */
+.reports {
+  display: grid;
+  gap: 3.5rem;
+  margin: 3rem 0 6rem;
+}
+
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.report-cover .frame {
+  display: block;
+  text-decoration: none;
+}
+
+.report-cover .cover {
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+  outline: 1px solid var(--brass);
+  outline-offset: -6px;
+  overflow: hidden;
+}
+
+.report-cover .cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.report-cover .frame:hover .cover img {
+  transform: scale(1.03);
+}
+
+.report-meta {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font: 500 0.85rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  font: 700 0.9rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--brass);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--brass);
+  color: #141a26;
+}
+
+.btn.primary {
+  background: var(--brass);
+  color: #141a26;
+}
+
+.btn.primary:hover,
+.btn.primary:focus-visible {
+  background: transparent;
+  color: var(--ink);
+}
+
+.report-body {
+  background: var(--paper);
+  border-top: 3px solid var(--brass);
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.report-body .group-tag {
+  font: 700 0.8rem "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 0.3rem;
+}
+
+.report-body h2 {
+  font: 800 clamp(1.5rem, 3.2vw, 2rem) / 1.1 "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.report-body h3 {
+  font: 700 1.05rem "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 1.3rem 0 0.4rem;
+  color: var(--ink);
+}
+
+.report-body p {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+.report-body ul {
+  margin: 0 0 0.8rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.report-body li {
+  margin-bottom: 0.55rem;
+}
+
+.report-body li strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.report-body .conclusion {
+  border-left: 3px solid var(--brass);
+  padding-left: 1rem;
+  margin-top: 0.4rem;
+}
+
+.preview {
+  grid-column: 1 / -1;
+}
+
+.preview summary {
+  cursor: pointer;
+  font: 700 0.95rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--ink);
+  padding: 0.4rem 0;
+  list-style: none;
+}
+
+.preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.preview summary::before {
+  content: "+ ";
+  color: var(--brass);
+}
+
+.preview[open] summary::before {
+  content: "– ";
+}
+
+.preview iframe {
+  width: 100%;
+  height: min(78vh, 640px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  margin-top: 0.6rem;
+}
+
 @media (max-width: 900px) {
-  .journey-grid {
-    grid-template-columns: 1fr 1fr;
+  .report {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 520px) {
-  .journey-grid {
-    grid-template-columns: 1fr;
-  }
-  .journey-content {
-    grid-template-columns: 1fr;
-  }
+/* "See more" for long report notes */
+.report-body .notes.clamped {
+  max-height: 15rem;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+.see-more {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0;
+  font: 700 0.9rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--brass);
+  cursor: pointer;
+}
+
+.see-more:hover,
+.see-more:focus-visible {
+  color: var(--brass);
+}
+
+.see-more[hidden] {
+  display: none;
+}
+
+/* Lightbox controls (buttons) */
+.lightbox-close,
+.lightbox-nav {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #eef1f6;
+  font-size: 3rem;
+  line-height: 1;
+  padding: 0.5rem 1rem;
+  opacity: 0.7;
+}
+
+.lightbox-nav.prev { left: 0.5rem; }
+.lightbox-nav.next { right: 0.5rem; }
+
+.lightbox-nav:hover,
+.lightbox-nav:focus-visible {
+  opacity: 1;
+  color: #d0a860;
+}
+
+.lightbox.single .lightbox-nav {
+  display: none;
+}
+
+/* Collapsed wall: first two rows, fading out, with a toggle below */
+.wall.clamped {
+  max-height: calc(var(--row) * 2 + 2.6rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+}
+
+.wall-wrap .see-more {
+  margin-top: 1rem;
+  color: #eef1f6;
+}
+
+.wall-wrap .see-more:hover,
+.wall-wrap .see-more:focus-visible {
+  color: #d0a860;
 }

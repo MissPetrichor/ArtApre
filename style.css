@@ -999,15 +999,76 @@ footer {
   }
 }
 
+/* Museum photos with reflection text beside them */
+.museum-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.museum-layout .photo-wall {
+  columns: 2;
+}
+
+.museum-text {
+  background: var(--paper);
+  border-top: 3px solid var(--brass);
+  padding: 1.2rem 1.4rem 1.5rem;
+}
+
+.museum-text h4 {
+  font: 700 1.15rem "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+}
+
+.museum-text p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.museum-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .museum-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .museum-layout .photo-wall {
+    columns: 1;
+  }
+}
+
+/* Group artwork (full-width card above the individual pairs) */
+.artwork-group {
+  margin-top: 2rem;
+}
+
+.artwork-group .art-pair a {
+  aspect-ratio: 5 / 4;
+}
+
+@media (max-width: 600px) {
+  .artwork-group .art-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Navigation: sticky, blurred, auto-hiding, mobile drawer ─── */
 nav {
   position: sticky;
   top: 0;
   z-index: 60;
-  padding: calc(1rem + env(safe-area-inset-top, 0px)) 0 1rem;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(238, 241, 246, 0.3);
+  padding: calc(0.9rem + env(safe-area-inset-top, 0px)) 0 0.9rem;
+  background: rgba(11, 18, 32, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid rgba(238, 241, 246, 0.08);
   transition: transform 0.35s ease;
   will-change: transform;
 }
@@ -1157,4 +1218,167 @@ body.nav-locked {
   .nav-drawer span.soon {
     opacity: 0.5;
   }
+}
+
+/* ── Mini music player ───────────────────────────────────────── */
+.mp {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  color: #eef1f6;
+}
+
+.mp button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mp-fab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: rgba(11, 18, 32, 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid var(--brass);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.mp-fab:hover {
+  background: rgba(169, 129, 63, 0.35);
+}
+
+.mp-eq {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.mp-eq i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: #eef1f6;
+  transform-origin: bottom;
+  animation: mp-bounce 0.9s ease-in-out infinite;
+}
+
+.mp-eq i:nth-child(2) { animation-delay: 0.2s; }
+.mp-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes mp-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.mp.playing .mp-eq { display: flex; }
+.mp.playing .mp-note { display: none; }
+
+.mp-panel {
+  display: none;
+  width: min(92vw, 270px);
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: rgba(11, 18, 32, 0.68);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid rgba(238, 241, 246, 0.12);
+  border-top: 3px solid var(--brass);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
+}
+
+.mp.open .mp-panel { display: block; }
+.mp.open .mp-fab { display: none; }
+
+.mp-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.mp-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.mp-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-artist {
+  font-size: 0.8rem;
+  color: #9aa5b8;
+  margin-top: 0.1rem;
+}
+
+.mp-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  opacity: 0.9;
+}
+
+.mp-btn:hover { opacity: 1; color: var(--brass); }
+.mp-shuffle { opacity: 0.5; }
+.mp-shuffle.on { opacity: 1; color: var(--brass); }
+
+.mp-play {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(238, 241, 246, 0.35);
+}
+
+.mp-seek {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.72rem;
+  color: #9aa5b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-bar { flex: 1; min-width: 0; }
+
+.mp-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.mp-spacer { flex: 1; }
+
+.mp-vol { width: 70px; }
+
+.mp input[type="range"] {
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+
+/* Volume sliders don't work on most phones (the device buttons control it). */
+@media (hover: none) {
+  .mp-vol { display: none; }
+}
+
+@media (max-width: 520px) {
+  .mp { right: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-eq i { animation: none; transform: scaleY(0.7); }
 }

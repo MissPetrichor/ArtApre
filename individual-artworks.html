@@ -155,5 +155,38 @@
 
 <footer><div class="wrap">The Six Curators · Page 3 of the group archive</div></footer>
 
+<script>
+// "See more" on long rationales; the button only shows when the text is actually cut off.
+document.querySelectorAll('.rationale p').forEach(function (p, i) {
+  var id = 'rationale-' + (i + 1);
+  p.id = id;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'see-more';
+  btn.setAttribute('aria-controls', id);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = 'See more';
+  p.after(btn);
+
+  function measure() {
+    if (p.classList.contains('open')) return;
+    p.classList.add('clamped');
+    var overflows = p.scrollHeight > p.clientHeight + 4;
+    btn.hidden = !overflows;
+    if (!overflows) p.classList.remove('clamped');
+  }
+  btn.addEventListener('click', function () {
+    var open = p.classList.toggle('open');
+    p.classList.toggle('clamped', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'See less' : 'See more';
+    if (!open) p.parentNode.scrollIntoView({ block: 'nearest' });
+  });
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+});
+</script>
+
 </body>
 </html>

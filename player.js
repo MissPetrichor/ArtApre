@@ -293,3 +293,135 @@
     });
   }
 })();
+
+/* ------------------------------------------------------------------
+   Keep the music playing between pages.
+   A normal link click reloads the page, which destroys the <audio> element
+   (a gap on desktop, a fade-out / fade-in on iPhones). Instead, clicks on the
+   site's own pages fetch the next page and swap its content in, so the player
+   and its audio are never torn down. If anything goes wrong we fall back to a
+   normal page load.
+------------------------------------------------------------------ */
+(function () {
+  if (!window.fetch || !window.DOMParser || !window.URL || !history.pushState) return;
+  if (location.protocol === 'file:') return; // fetch() cannot read local files
+
+  var recorded = [];          // listeners added by the current page's inline scripts
+  var token = 0;              // ignores out-of-date loads when links are clicked quickly
+  var current = location.pathname + location.search;
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+
+  function persistent(el) {
+    if (el.tagName === 'NAV' || (el.tagName === 'SCRIPT' && el.src)) return true;
+    var c = el.classList;
+    return !!c && (c.contains('nav-drawer') || c.contains('nav-scrim') || c.contains('mp'));
+  }
+
+  function syncNav(doc) {
+    var wrap = document.querySelector('nav .wrap');
+    var fresh = doc.querySelector('nav .wrap');
+    if (!wrap || !fresh) return;
+    var items = Array.prototype.filter.call(fresh.children, function (el) {
+      return el.tagName === 'A' || el.tagName === 'SPAN';
+    });
+    Array.prototype.slice.call(wrap.children).forEach(function (el) {
+      if (el.tagName === 'A' || el.tagName === 'SPAN') wrap.removeChild(el);
+    });
+    items.forEach(function (el) { wrap.appendChild(document.importNode(el, true)); });
+    var drawer = document.querySelector('.nav-drawer');
+    if (drawer) {
+      drawer.innerHTML = '';
+      items.forEach(function (el) { drawer.appendChild(document.importNode(el, true)); });
+    }
+  }
+
+  function runScripts(list) {
+    var docAdd = document.addEventListener, winAdd = window.addEventListener;
+    document.addEventListener = function (t, f, o) { recorded.push([document, t, f, o]); return docAdd.call(document, t, f, o); };
+    window.addEventListener = function (t, f, o) { recorded.push([window, t, f, o]); return winAdd.call(window, t, f, o); };
+    try {
+      list.forEach(function (text) {
+        var s = document.createElement('script');
+        s.textContent = text;
+        document.body.appendChild(s);
+        document.body.removeChild(s);
+      });
+    } finally {
+      delete document.addEventListener;
+      delete window.addEventListener;
+    }
+  }
+
+  function render(doc, y) {
+    // forget the old page's global listeners so they don't pile up
+    recorded.forEach(function (r) { r[0].removeEventListener(r[1], r[2], r[3]); });
+    recorded = [];
+
+    var open = document.querySelector('.nav-drawer.open');
+    if (open) { var tg = document.querySelector('.nav-toggle'); if (tg) tg.click(); }
+    document.body.style.overflow = '';
+
+    Array.prototype.slice.call(document.body.children).forEach(function (el) {
+      if (!persistent(el)) document.body.removeChild(el);
+    });
+
+    var frag = document.createDocumentFragment(), scripts = [];
+    Array.prototype.slice.call(doc.body.children).forEach(function (el) {
+      if (persistent(el)) return;
+      if (el.tagName === 'SCRIPT') { scripts.push(el.textContent); return; }
+      var copy = document.importNode(el, true);
+      Array.prototype.forEach.call(copy.querySelectorAll('script'), function (sc) {
+        scripts.push(sc.textContent); sc.parentNode.removeChild(sc);
+      });
+      frag.appendChild(copy);
+    });
+    var nav = document.querySelector('nav');
+    nav.parentNode.insertBefore(frag, nav.nextSibling);
+
+    document.title = doc.title;
+    syncNav(doc);
+    runScripts(scripts);
+    current = location.pathname + location.search;
+
+    if (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+    } else {
+      window.scrollTo(0, y || 0);
+    }
+  }
+
+  function load(url, push, y) {
+    var mine = ++token;
+    fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      var type = r.headers.get('content-type') || '';
+      if (!r.ok || type.indexOf('text/html') < 0) throw new Error('not html');
+      return r.text();
+    }).then(function (html) {
+      if (mine !== token) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      if (!doc.body || !document.querySelector('nav')) throw new Error('bad page');
+      try { history.replaceState({ y: window.pageYOffset }, ''); } catch (e) {}
+      if (push) history.pushState({ y: 0 }, '', url);
+      render(doc, y);
+    }).catch(function () {
+      if (mine === token) location.href = url;
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || !/(\.html?|\/)$/.test(u.pathname)) return;
+    if (u.pathname + u.search === location.pathname + location.search) return; // same page or #anchor
+    e.preventDefault();
+    load(u.href, true, 0);
+  });
+
+  window.addEventListener('popstate', function (e) {
+    if (location.pathname + location.search === current) return; // only the #hash changed
+    load(location.href, false, e.state && e.state.y);
+  });
+})();

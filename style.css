@@ -45,22 +45,47 @@ body {
   color: var(--ink);
   font: 400 1.1rem/1.6 "Newsreader", Georgia, serif;
   background-color: var(--wall);
+  position: relative;
+}
+
+/* Page background. iOS Safari ignores "background-attachment: fixed" (the
+   picture then scrolls, zooms and sits off-centre), so the picture lives on a
+   fixed layer instead. It is sized to the LARGE viewport so it does not resize
+   or jump when the mobile address bar slides in and out. */
+html::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
   background-image:
     linear-gradient(rgba(20, 26, 38, 0.5), rgba(20, 26, 38, 1)),
     url("assets/bg.jpg");
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-attachment: fixed;
-  position: relative;
+  pointer-events: none;
+  transform: translateZ(0);
 }
 
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: rgba(11, 18, 32, 0.7);
   pointer-events: none;
+}
+
+@supports (height: 100lvh) {
+  html::before,
+  body::before {
+    height: 100lvh;
+  }
 }
 
 .wrap {

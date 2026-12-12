@@ -830,3 +830,331 @@ footer {
 .wall-wrap .see-more:focus-visible {
   color: #d0a860;
 }
+
+/* ── Individual Artworks ─────────────────────────────────────── */
+.artworks {
+  margin: 3rem 0 6rem;
+}
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.artwork {
+  background: var(--paper);
+  border-top: 3px solid var(--brass);
+  padding: 1.2rem 1.3rem 1.5rem;
+}
+
+.artwork h3 {
+  font: 700 1.2rem/1.15 "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+}
+
+.art-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.art-pair figure {
+  margin: 0;
+}
+
+.art-pair a {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: var(--frame);
+  outline: 1px solid var(--brass);
+  outline-offset: -5px;
+  padding: 6px;
+}
+
+.art-pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.art-pair figcaption {
+  font: 500 0.78rem "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.rationale h4 {
+  font: 700 0.95rem "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 1.1rem 0 0.3rem;
+  color: var(--ink);
+}
+
+.rationale p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rationale .soon-note {
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .artwork-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Campus Life ─────────────────────────────────────────────── */
+.campus {
+  margin: 3rem 0 6rem;
+}
+
+.campus-title {
+  font: 800 clamp(1.8rem, 5vw, 2.8rem) / 1.05 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+
+.campus-sub {
+  font: 700 1.3rem "Bricolage Grotesque", system-ui, sans-serif;
+  margin: 3.5rem 0 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.video-card {
+  margin: 0;
+  background: var(--frame);
+  padding: 0.8rem;
+  box-shadow: 0 14px 24px -14px rgba(10, 15, 30, 0.55);
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  outline: 1px solid var(--brass);
+  outline-offset: -6px;
+}
+
+.video-card figcaption {
+  font: 700 1rem "Bricolage Grotesque", system-ui, sans-serif;
+  color: #eef1f6;
+  padding: 0.7rem 0.2rem 0.1rem;
+}
+
+.photo-wall {
+  columns: 3;
+  column-gap: 1rem;
+}
+
+.shot {
+  margin: 0 0 1rem;
+  break-inside: avoid;
+  background: var(--frame);
+  padding: 6px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.shot:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+  .photo-wall {
+    columns: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .photo-wall {
+    columns: 1;
+  }
+}
+
+/* ── Navigation: sticky, blurred, auto-hiding, mobile drawer ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 0 1rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(238, 241, 246, 0.3);
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+nav.nav-hidden {
+  transform: translateY(-100%);
+}
+
+/* The bar is always dark, so its text is always light. */
+nav b {
+  color: #eef1f6;
+}
+
+nav a,
+nav span {
+  color: #9aa5b8;
+}
+
+nav a:hover {
+  color: #eef1f6;
+}
+
+nav span.on,
+nav a.on {
+  color: #eef1f6;
+}
+
+.nav-toggle,
+.nav-scrim,
+.nav-drawer {
+  display: none;
+}
+
+body.nav-locked {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav,
+  .nav-drawer,
+  .nav-scrim {
+    transition-duration: 0.01s !important;
+  }
+}
+
+@media (max-width: 820px) {
+  nav.js-nav .wrap {
+    align-items: center;
+  }
+
+  nav.js-nav .wrap > a,
+  nav.js-nav .wrap > span {
+    display: none;
+  }
+
+  nav.js-nav .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: 1px solid rgba(238, 241, 246, 0.25);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    background: #eef1f6;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  nav.open .nav-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  nav.open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  nav.open .nav-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(11, 18, 32, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .nav-scrim.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--nav-h, 64px);
+    right: 0;
+    bottom: 0;
+    z-index: 58;
+    width: min(78vw, 320px);
+    padding: 1rem 1.4rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    background: rgba(11, 18, 32, 0.82);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-left: 1px solid rgba(238, 241, 246, 0.1);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  .nav-drawer.open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s ease;
+  }
+
+  .nav-drawer a,
+  .nav-drawer span {
+    font: 500 1.1rem "Bricolage Grotesque", system-ui, sans-serif;
+    color: #c9d1df;
+    text-decoration: none;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(238, 241, 246, 0.1);
+  }
+
+  .nav-drawer a.on,
+  .nav-drawer span.on {
+    color: var(--brass);
+  }
+
+  .nav-drawer span.soon {
+    opacity: 0.5;
+  }
+}
